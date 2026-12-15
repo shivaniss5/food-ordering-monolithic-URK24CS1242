@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Tracking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Order Tracking</h1>
+
+        <h2>Order ID: #{{ order['id'] }}</h2>
+
+        <p>Total Amount: ₹{{ order['total'] }}</p>
+
+        <h3>Current Order Status:</h3>
+        <p class="status">{{ order['status'] }}</p>
+
+        <a href="{{ url_for('delivery', order_id=order['id']) }}">
+            Manage Delivery
+        </a>
+
+        <br><br>
+        <a href="/">Home</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurants</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Available Restaurants</h1>
+
+        {% for restaurant in restaurants %}
+            <div class="restaurant-card">
+                <h2>{{ restaurant['name'] }}</h2>
+                <p>Location: {{ restaurant['location'] }}</p>
+
+                <a href="{{ url_for('menu', restaurant_id=restaurant['id']) }}">
+                    View Food Menu
+                </a>
+            </div>
+        {% endfor %}
+
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>

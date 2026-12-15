@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Payment Management</h1>
+
+        <h2>Order #{{ order['id'] }}</h2>
+        <h2>Total Amount: ₹{{ order['total'] }}</h2>
+
+        <p>This is a simulated payment. No real money will be charged.</p>
+
+        <form method="POST">
+            <button type="submit">Confirm Payment</button>
+        </form>
+
+        <br>
+        <a href="/">Home</a>
+    </div>
+</body>
+</html>
